@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            margin-top: 100px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 id="question">Question</h2>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <h3 id="score"></h3>
+</div>
+
+<script>
+let questions = [
+    {
+        q: "What is 2 + 2?",
+        options: ["3", "4", "5"],
+        answer: "4"
+    },
+    {
+        q: "Capital of Nepal?",
+        options: ["Pokhara", "Kathmandu", "Lalitpur"],
+        answer: "Kathmandu"
+    },
+    {
+        q: "JavaScript is?",
+        options: ["Language", "Database", "OS"],
+        answer: "Language"
+    }
+];
+
+let index = 0;
+let score = 0;
+let selected = "";
+
+function loadQuestion() {
+    let q = questions[index];
+    document.getElementById("question").textContent = q.q;
+
+    let optionsHTML = "";
+    q.options.forEach(opt => {
+        optionsHTML += `<button onclick="selectAnswer('${opt}')">${opt}</button><br>`;
+    });
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function selectAnswer(ans) {
+    selected = ans;
+}
+
+function nextQuestion() {
+    if (selected === questions[index].answer) {
+        score++;
+    }
+
+    selected = "";
+    index++;
+
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".box").innerHTML =
+            "<h2>Your Score: " + score + "</h2>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
